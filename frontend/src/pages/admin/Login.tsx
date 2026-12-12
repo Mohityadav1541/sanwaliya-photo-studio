@@ -6,8 +6,15 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Lock, Mail, Sparkles, Loader2, ArrowLeft } from "lucide-react";
+import { usePageSEO } from "@/hooks/usePageSEO";
 
 const Login = () => {
+  usePageSEO({
+    title: "Admin Login | Sanwaliya Photo Studio",
+    description: "Authorized studio administration access.",
+    path: "/admin/login",
+    noIndex: true,
+  });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);

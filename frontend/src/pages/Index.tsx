@@ -9,8 +9,16 @@ import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { CTASection } from "@/components/home/CTASection";
 import { Layers, Sparkles } from "lucide-react";
+import { usePageSEO } from "@/hooks/usePageSEO";
 
 const Index = () => {
+  usePageSEO({
+    title: "Sanwaliya Photo Studio | Wedding Photography by Roshan Lal Yadav, Jaipur",
+    description:
+      "Sanwaliya Photo Studio by Roshan Lal Yadav in Jaipur, Rajasthan. Wedding Photography, Pre-Wedding Shoots, Cinematic Videos, Candid Photography, Album Designing & Video Mixing.",
+    path: "/",
+  });
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#181817] selection:bg-[#D9381E] selection:text-white">
       <Header />

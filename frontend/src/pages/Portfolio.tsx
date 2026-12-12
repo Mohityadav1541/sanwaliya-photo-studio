@@ -18,8 +18,16 @@ import { WebGLDetector } from "@/core/3d/webglDetection";
 import { PortfolioService } from "@/services/portfolioService";
 import { eventBus } from "@/core/eventBus";
 import { useToast } from "@/hooks/use-toast";
+import { usePageSEO } from "@/hooks/usePageSEO";
 
 const Portfolio = () => {
+  usePageSEO({
+    title: "Portfolio | Sanwaliya Photo Studio — Wedding & Pre-Wedding Gallery",
+    description:
+      "Explore Sanwaliya Photo Studio's wedding photography, pre-wedding shoots, candid moments, and cinematic films captured across Jaipur and Rajasthan by Roshan Lal Yadav.",
+    path: "/portfolio",
+  });
+
   const [layoutMode, setLayoutMode] = useState<"3d" | "2d">("3d");
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeMood, setActiveMood] = useState<MoodType>("All");

@@ -14,8 +14,15 @@ import {
 } from "@/components/ui/select";
 import { Phone, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { usePageSEO } from "@/hooks/usePageSEO";
 
 const Contact = () => {
+  usePageSEO({
+    title: "Contact Us | Sanwaliya Photo Studio — +91 98291 28594 / +91 86190 53741",
+    description:
+      "Book Sanwaliya Photo Studio in Seemliyawas Village, Near Vatika, Jaipur (303903). Call +91 98291 28594 or +91 86190 53741, or email roshanlalyadav30408@gmail.com.",
+    path: "/contact",
+  });
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({

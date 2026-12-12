@@ -4,8 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Camera, Heart, Award, Users, ArrowRight } from "lucide-react";
 import roshanImage from "@/assets/roshan-portrait.jpg";
+import { usePageSEO } from "@/hooks/usePageSEO";
 
 const About = () => {
+  usePageSEO({
+    title: "About Roshan Lal Yadav | Sanwaliya Photo Studio, Jaipur",
+    description:
+      "Meet Roshan Lal Yadav, founder and lead wedding photographer at Sanwaliya Photo Studio in Seemliyawas Village, Near Vatika, Jaipur, Rajasthan.",
+    path: "/about",
+  });
+
   return (
     <div className="min-h-screen">
       <Header />

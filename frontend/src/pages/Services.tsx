@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { usePageSEO } from "@/hooks/usePageSEO";
 import {
   Camera,
   Video,
@@ -101,6 +102,13 @@ const services = [
 ];
 
 const Services = () => {
+  usePageSEO({
+    title: "Services | Sanwaliya Photo Studio — Wedding, Pre-Wedding & Cinematic Video",
+    description:
+      "Professional Wedding Photography, Pre-Wedding Shoots, Cinematic Videos, Candid Photography, Album Designing, and Video Mixing in Jaipur, Rajasthan.",
+    path: "/services",
+  });
+
   return (
     <div className="min-h-screen">
       <Header />
