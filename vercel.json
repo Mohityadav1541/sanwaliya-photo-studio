@@ -20,8 +20,8 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!.*\\..*).*)",
-      "destination": "/frontend/dist/index.html"
+      "source": "/((?!assets/|fonts/|.*\\.).*)",
+      "destination": "/index.html"
     }
   ]
 }
