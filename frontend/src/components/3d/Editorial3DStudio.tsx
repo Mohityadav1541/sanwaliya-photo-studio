@@ -6,6 +6,7 @@ import * as CANNON from "cannon-es";
 import { WebGLResourceManager } from "@/core/3d/WebGLResourceManager";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { WebGLDetector } from "@/core/3d/webglDetection";
+import { useInView } from "@/hooks/useInView";
 
 // Photography assets
 import heroWedding from "@/assets/hero-wedding.jpg";
@@ -485,6 +486,8 @@ function Editorial2DFallback() {
             <img
               src={item.imageUrl}
               alt={item.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-3 text-white">
@@ -512,6 +515,7 @@ export function Editorial3DStudio({
   const [interactionCount, setInteractionCount] = useState(0);
   const [key, setKey] = useState(0);
   const [webglSupported, setWebglSupported] = useState(true);
+  const { ref: containerRef, isInView } = useInView<HTMLDivElement>({ rootMargin: "150px" });
 
   useEffect(() => {
     setWebglSupported(WebGLDetector.isWebGLSupported());
@@ -523,6 +527,7 @@ export function Editorial3DStudio({
 
   return (
     <div
+      ref={containerRef}
       className={`relative w-full rounded-3xl overflow-hidden border border-[#181817]/10 bg-[#FAF8F5] select-none shadow-xl ${className}`}
     >
       {/* Editorial Watermark / Header */}
@@ -556,10 +561,11 @@ export function Editorial3DStudio({
             <Suspense fallback={<WebGLFallback />}>
               <Canvas
                 key={key}
+                frameloop={isInView ? "always" : "never"}
                 shadows
                 camera={{ position: [0, 1.5, 6.8], fov: 45 }}
-                dpr={[1, 2]}
-                gl={{ antialias: true, alpha: false }}
+                dpr={[1, 1.5]}
+                gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
                 onCreated={({ gl }) => {
                   WebGLResourceManager.attachContextListeners(gl.domElement);
                 }}

@@ -14,6 +14,8 @@ export function AboutPreview() {
               <img
                 src={roshanImage}
                 alt="Roshan Lal Yadav - Wedding Photographer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -1,17 +1,25 @@
+import React, { Suspense, lazy } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/home/HeroSection";
-import { Editorial3DStudio } from "@/components/3d/Editorial3DStudio";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { PortfolioPreview } from "@/components/home/PortfolioPreview";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { CTASection } from "@/components/home/CTASection";
-import { Layers, Sparkles } from "lucide-react";
+import { Layers } from "lucide-react";
 import { usePageSEO } from "@/hooks/usePageSEO";
+import { useInView } from "@/hooks/useInView";
+
+const Editorial3DStudio = lazy(() => import("@/components/3d/Editorial3DStudio"));
 
 const Index = () => {
+  const { ref: studioSectionRef, isInView: shouldLoadStudio } = useInView<HTMLDivElement>({
+    rootMargin: "300px",
+    triggerOnce: true,
+  });
+
   usePageSEO({
     title: "Sanwaliya Photo Studio | Wedding Photography by Roshan Lal Yadav, Jaipur",
     description:
@@ -53,9 +61,29 @@ const Index = () => {
               </p>
             </div>
 
-            {/* 3D Physics Studio Canvas */}
-            <div className="max-w-5xl mx-auto">
-              <Editorial3DStudio />
+            {/* 3D Physics Studio Canvas (lazy-mounted when scrolled near) */}
+            <div ref={studioSectionRef} className="max-w-5xl mx-auto">
+              {shouldLoadStudio ? (
+                <Suspense
+                  fallback={
+                    <div className="w-full h-[450px] sm:h-[540px] md:h-[620px] rounded-3xl border border-[#181817]/10 bg-[#FAF8F5] flex flex-col items-center justify-center">
+                      <div className="w-8 h-8 rounded-full border-2 border-[#D9381E] border-t-transparent animate-spin mb-3" />
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-[#6E6A63]">
+                        Initializing 3D Physics Studio...
+                      </span>
+                    </div>
+                  }
+                >
+                  <Editorial3DStudio />
+                </Suspense>
+              ) : (
+                <div className="w-full h-[450px] sm:h-[540px] md:h-[620px] rounded-3xl border border-[#181817]/10 bg-[#FAF8F5] flex flex-col items-center justify-center">
+                  <span className="font-serif text-xl text-[#181817]">Daylight Atelier 3D Studio</span>
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#6E6A63] mt-1">
+                    Scroll to activate physics canvas
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Feature Callouts under 3D Studio */}

@@ -8,6 +8,7 @@ import { FloatingPhotoFrame } from "@/components/3d/FloatingPhotoFrame";
 import { Sparkles, ArrowUpRight, Eye, RefreshCw, ChevronDown, Layers } from "lucide-react";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { WebGLDetector } from "@/core/3d/webglDetection";
+import { useInView } from "@/hooks/useInView";
 
 // Portfolio Image Assets
 import heroWedding from "@/assets/hero-wedding.jpg";
@@ -253,6 +254,7 @@ export function HeroSection() {
   const [activeFrame, setActiveFrame] = useState<FrameConfig | null>(null);
   const [canvasKey, setCanvasKey] = useState(0);
   const [webglSupported, setWebglSupported] = useState(true);
+  const { ref: sectionRef, isInView } = useInView<HTMLElement>({ rootMargin: "100px" });
 
   useEffect(() => {
     setWebglSupported(WebGLDetector.isWebGLSupported());
@@ -266,7 +268,10 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-[#FAF8F5] text-[#181817] select-none">
+    <section
+      ref={sectionRef}
+      className="relative w-full h-screen overflow-hidden bg-[#FAF8F5] text-[#181817] select-none"
+    >
       {/* Full-Screen 3D Antigravity Canvas */}
       <div className="absolute inset-0 z-0">
         {!webglSupported ? (
@@ -276,8 +281,9 @@ export function HeroSection() {
             <Suspense fallback={<CanvasFallback />}>
               <Canvas
                 key={canvasKey}
+                frameloop={isInView ? "always" : "never"}
                 camera={{ position: [0, 0, 7.2], fov: 46 }}
-                dpr={[1, 2]}
+                dpr={[1, 1.5]}
                 gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
               >
                 <color attach="background" args={["#FAF8F5"]} />

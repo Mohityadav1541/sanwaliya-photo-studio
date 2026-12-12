@@ -15,12 +15,15 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    chunkSizeWarningLimit: 1000,
+    chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ["three", "@react-three/fiber", "@react-three/drei", "@react-three/rapier", "cannon-es"],
           vendor: ["react", "react-dom", "react-router-dom"],
+          "three-core": ["three", "@react-three/fiber", "@react-three/drei"],
+          "physics-rapier": ["@react-three/rapier"],
+          "physics-cannon": ["cannon-es"],
+          ui: ["lucide-react", "@tanstack/react-query"],
         },
       },
     },
