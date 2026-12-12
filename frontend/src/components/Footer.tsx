@@ -23,20 +23,20 @@ export function Footer() {
             </p>
             <div className="flex gap-4">
               <a
-                href="https://www.instagram.com/reel/DHyqKe3TKe0/?igsh=MXB4MjBkYm1qYWRleg=="
+                href="https://www.instagram.com/roshanlalyadav956?dmpr=MW1yNXhxNnQ4dHkzYw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors duration-300"
                 aria-label="Instagram"
               >
-                <span>IG</span>
+                <Instagram className="w-5 h-5" />
               </a>
               <a
                 href="#"
                 className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors duration-300"
                 aria-label="Facebook"
               >
-                <span>FB</span>
+                <Facebook className="w-5 h-5" />
               </a>
               <a
                 href="https://www.youtube.com/@sanwaliya-photo-studio"
@@ -45,7 +45,7 @@ export function Footer() {
                 className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors duration-300"
                 aria-label="YouTube"
               >
-                <span>YT</span>
+                <Youtube className="w-5 h-5" />
               </a>
             </div>
           </div>
