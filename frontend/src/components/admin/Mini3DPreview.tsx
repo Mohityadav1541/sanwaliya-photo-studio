@@ -192,9 +192,14 @@ export function Mini3DPreview({
     iso: "ISO 100",
   });
 
+  const onSettingsChangeRef = useRef(onSettingsChange);
+  const onExifExtractedRef = useRef(onExifExtracted);
+  onSettingsChangeRef.current = onSettingsChange;
+  onExifExtractedRef.current = onExifExtracted;
+
   useEffect(() => {
-    if (onSettingsChange) {
-      onSettingsChange({
+    if (onSettingsChangeRef.current) {
+      onSettingsChangeRef.current({
         frameFinish,
         scale,
         depth,
@@ -203,7 +208,7 @@ export function Mini3DPreview({
         sunAngle,
       });
     }
-  }, [frameFinish, scale, depth, weight, matteBorder, sunAngle, onSettingsChange]);
+  }, [frameFinish, scale, depth, weight, matteBorder, sunAngle]);
 
   // Simulate EXIF auto-extraction when image changes
   useEffect(() => {
@@ -216,9 +221,9 @@ export function Mini3DPreview({
         iso: "ISO 100",
       };
       setExtractedExif(simulated);
-      if (onExifExtracted) onExifExtracted(simulated);
+      if (onExifExtractedRef.current) onExifExtractedRef.current(simulated);
     }
-  }, [imagePreviewUrl, onExifExtracted]);
+  }, [imagePreviewUrl]);
 
   const handleTestImpulse = () => {
     setIsNudged(true);

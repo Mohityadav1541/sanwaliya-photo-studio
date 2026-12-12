@@ -207,7 +207,7 @@ const MediaManager = () => {
                   imagePreviewUrl={previewImageUrl}
                   initialTitle={title || "Untitled Frame"}
                   initialCategory={category}
-                  onSettingsChange={(settings) => setCustom3DSettings(settings)}
+                  onSettingsChange={setCustom3DSettings}
                 />
               </div>
 
